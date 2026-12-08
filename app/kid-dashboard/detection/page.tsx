@@ -291,7 +291,7 @@ export default function DetectionPage() {
                     <p
                       style={{
                         fontSize: "0.85rem",
-                        color: "var(--peach-300)",
+                        color: "var(--peach-text)",
                         fontWeight: 600,
                         marginBottom: camError ? 12 : 0,
                       }}
@@ -366,7 +366,7 @@ export default function DetectionPage() {
                     <span style={{
                       padding: "2px 9px", borderRadius: 999, fontWeight: 700, letterSpacing: "0.02em",
                       background: backendIsGpu ? "var(--sage-100)" : "var(--peach-100)",
-                      color: backendIsGpu ? "var(--sage-600)" : "var(--peach-300)",
+                      color: backendIsGpu ? "var(--sage-600)" : "var(--peach-text)",
                     }}>
                       {liveBackend ? liveBackend.toUpperCase() : "DETECTING…"}
                     </span>

@@ -20,7 +20,7 @@ export default function DetectorResultsPanel({ result }: Props) {
   const faceRisk = result?.multimodal?.faceRisk ?? 0;
   const confidence = result?.multimodal?.confidence ?? 0;
   const riskPct = Math.round(asdRisk * 100);
-  const riskColor = riskPct >= 70 ? "var(--peach-300)" : riskPct >= 40 ? "#d4a843" : "var(--sage-500)";
+  const riskColor = riskPct >= 70 ? "var(--peach-text)" : riskPct >= 40 ? "var(--warn)" : "var(--sage-500)";
 
   const hasFaceData = !!result?.face?.faceBehavior;
   const hasBodyData = !!result?.behavior;

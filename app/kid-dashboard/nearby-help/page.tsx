@@ -528,7 +528,7 @@ export default function NearbyHelpPage() {
                       padding: "2px 8px",
                       borderRadius: "var(--r-full)",
                       background: item.badgeColor + "18",
-                      color: `color-mix(in srgb, ${item.badgeColor} var(--badge-mix), white)`,
+                      color: `color-mix(in srgb, ${item.badgeColor} var(--badge-mix), var(--badge-toward))`,
                       whiteSpace: "nowrap",
                     }}
                   >

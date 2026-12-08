@@ -332,7 +332,7 @@ export default function AlphabetPatternPage() {
                 } else if (isActive && feedback === "wrong") {
                   bg = "var(--peach-100)";
                   borderColor = "var(--peach-300)";
-                  textColor = "var(--peach-300)";
+                  textColor = "var(--peach-text)";
                 } else if (isActive) {
                   borderColor = "var(--sage-400)";
                   bg = "var(--sage-50)";
@@ -343,7 +343,7 @@ export default function AlphabetPatternPage() {
                 } else if (isFilled && !blankEntry.isCorrect) {
                   bg = "var(--peach-100)";
                   borderColor = "var(--peach-300)";
-                  textColor = "var(--peach-300)";
+                  textColor = "var(--peach-text)";
                 }
 
                 return (
@@ -427,7 +427,7 @@ export default function AlphabetPatternPage() {
                   color:
                     feedback === "correct"
                       ? "var(--sage-500)"
-                      : "var(--peach-300)",
+                      : "var(--peach-text)",
                   transition: "opacity 200ms var(--ease)",
                 }}
               >

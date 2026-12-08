@@ -243,7 +243,7 @@ export default function BubblePopPage() {
           50% { box-shadow: 0 0 0 8px transparent; }
         }
         @keyframes timerUrgent {
-          0%, 100% { color: var(--peach-300); }
+          0%, 100% { color: var(--peach-text); }
           50% { color: var(--text-secondary); }
         }
       `}</style>
@@ -295,7 +295,7 @@ export default function BubblePopPage() {
               <span>Round {timers ? rounds + 1 : `${Math.min(rounds + 1, UNTIMED_ROUNDS)}/${UNTIMED_ROUNDS}`}</span>
               {timers && <span style={{
                 fontWeight: 700, fontSize: "1.1rem",
-                color: timeLeft <= 5 ? "var(--peach-300)" : "var(--text-secondary)",
+                color: timeLeft <= 5 ? "var(--peach-text)" : "var(--text-secondary)",
                 animation: timeLeft <= 5 ? "timerUrgent 0.6s ease-in-out infinite" : "none",
               }}>
                 {timeLeft}s

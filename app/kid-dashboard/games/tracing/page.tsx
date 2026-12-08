@@ -273,7 +273,7 @@ export default function TracingGamePage() {
             {feedback && (
               <div style={{
                 fontFamily: "'Fredoka',sans-serif", fontSize: "1.4rem", fontWeight: 700, marginBottom: 8,
-                color: feedback.startsWith("Try") ? "var(--peach-300)" : "var(--sage-500)",
+                color: feedback.startsWith("Try") ? "var(--peach-text)" : "var(--sage-500)",
                 transition: "opacity 300ms var(--ease)",
               }}>
                 {feedback}
@@ -322,7 +322,7 @@ export default function TracingGamePage() {
                 <span key={i} style={{
                   fontSize: "0.78rem", padding: "4px 12px", borderRadius: 12, fontWeight: 600,
                   background: (scores[i] ?? 0) >= 60 ? "var(--sage-50)" : "var(--peach-100, #fde8e0)",
-                  color: (scores[i] ?? 0) >= 60 ? "var(--sage-600)" : "var(--peach-300, #e88a6f)",
+                  color: (scores[i] ?? 0) >= 60 ? "var(--sage-600)" : "var(--peach-text, #e88a6f)",
                 }}>{s.label}: {scores[i] ?? 0}%</span>
               ))}
             </div>

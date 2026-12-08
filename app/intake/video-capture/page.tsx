@@ -286,10 +286,10 @@ export default function VideoCapturePage() {
                   marginTop: 10, padding: "6px 12px", borderRadius: "var(--r-md)",
                   background: "var(--bg-secondary)", fontSize: "0.75rem", fontWeight: 600,
                 }}>
-                  <span style={{ color: camReady ? "var(--sage-500)" : "var(--peach-300)" }}>
+                  <span style={{ color: camReady ? "var(--sage-500)" : "var(--peach-text)" }}>
                     Camera: {camError ? "Error" : camReady ? "OK" : "Starting..."}
                   </span>
-                  <span style={{ color: isModelLoaded ? "var(--sage-500)" : modelError ? "var(--peach-300)" : "var(--text-muted)" }}>
+                  <span style={{ color: isModelLoaded ? "var(--sage-500)" : modelError ? "var(--peach-text)" : "var(--text-muted)" }}>
                     Models: {modelError ? "Error" : isModelLoaded ? "Loaded" : "Loading..."}
                   </span>
                   <span style={{ color: result ? "var(--sage-500)" : "var(--text-muted)" }}>
@@ -311,7 +311,7 @@ export default function VideoCapturePage() {
                 {/* Errors — with retry + skip for camera issues */}
                 {(camError || modelError || error) && (
                   <div style={{ marginTop: 12, padding: "12px 16px", borderRadius: "var(--r-md)", background: "var(--peach-100)", border: "2px solid var(--peach-300)", textAlign: "center" }}>
-                    <p style={{ fontSize: "0.85rem", color: "var(--peach-300)", fontWeight: 600, marginBottom: (camError || modelError) ? 12 : 0 }}>
+                    <p style={{ fontSize: "0.85rem", color: "var(--peach-text)", fontWeight: 600, marginBottom: (camError || modelError) ? 12 : 0 }}>
                       {camError || modelError || error}
                     </p>
                     {camError && (

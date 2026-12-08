@@ -286,7 +286,7 @@ function ReportPage() {
             padding: "16px 20px", marginBottom: 16,
             borderColor: "var(--peach-300)", background: "var(--peach-100)",
           }}>
-            <p style={{ color: "var(--peach-300)", fontSize: "0.9rem", fontWeight: 600, margin: 0 }}>
+            <p style={{ color: "var(--peach-text)", fontSize: "0.9rem", fontWeight: 600, margin: 0 }}>
               {errorMsg}
             </p>
           </div>
@@ -400,7 +400,7 @@ function ReportPage() {
                     padding: "4px 12px", borderRadius: "var(--r-full)",
                     fontSize: "0.75rem", fontWeight: 700,
                     background: aiEnriched ? "var(--sage-100)" : "var(--peach-100)",
-                    color: aiEnriched ? "var(--sage-600)" : "var(--peach-300)",
+                    color: aiEnriched ? "var(--sage-600)" : "var(--peach-text)",
                     border: `1.5px solid ${aiEnriched ? "var(--sage-200)" : "var(--peach-300)"}`,
                   }}>
                     {aiEnriched ? "\u2728 AI-Enriched (Nova Pro)" : "\u26A0\uFE0F Template Only \u2014 AI unavailable"}
@@ -411,7 +411,7 @@ function ReportPage() {
                     display: "inline-flex", alignItems: "center", gap: 4,
                     padding: "4px 12px", borderRadius: "var(--r-full)",
                     fontSize: "0.75rem", fontWeight: 700,
-                    background: "var(--peach-100)", color: "var(--peach-300)",
+                    background: "var(--peach-100)", color: "var(--peach-text)",
                     border: "1.5px solid var(--peach-300)",
                   }}>
                     No screening data \u2014 using placeholder values

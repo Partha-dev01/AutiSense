@@ -234,7 +234,7 @@ export default function PatternMatchPage() {
               <span>Correct: {correct}</span>
               <span className="game-clock">
                 {timer !== null ? (
-                  <span style={{ color: timer <= 2 ? "var(--peach-300)" : "var(--text-secondary)" }}>
+                  <span style={{ color: timer <= 2 ? "var(--peach-text)" : "var(--text-secondary)" }}>
                     ⏱ {timer}s
                   </span>
                 ) : (

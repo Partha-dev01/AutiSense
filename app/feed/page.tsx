@@ -514,7 +514,7 @@ export default function FeedPage() {
                         transition: "color 200ms",
                       }}
                       onMouseEnter={(e) =>
-                        ((e.currentTarget as HTMLElement).style.color = "var(--peach-300)")
+                        ((e.currentTarget as HTMLElement).style.color = "var(--peach-text)")
                       }
                       onMouseLeave={(e) =>
                         ((e.currentTarget as HTMLElement).style.color = "var(--text-muted)")

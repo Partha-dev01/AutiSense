@@ -279,7 +279,7 @@ export default function SortingGamePage() {
                     marginTop: 12,
                     fontSize: "0.95rem",
                     fontWeight: 700,
-                    color: feedback === "correct" ? "var(--sage-500)" : "var(--peach-300)",
+                    color: feedback === "correct" ? "var(--sage-500)" : "var(--peach-text)",
                   }}
                 >
                   {feedback === "correct" ? "Correct!" : "Try again next time!"}

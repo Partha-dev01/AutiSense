@@ -149,7 +149,7 @@ export default function VisualEngagementPage() {
               </span>
               <span style={{
                 fontWeight: 700, fontSize: "0.9rem",
-                color: timeLeft <= 10 ? "var(--peach-300)" : "var(--sage-500)",
+                color: timeLeft <= 10 ? "var(--peach-text)" : "var(--sage-500)",
               }}>
                 {timeLeft}s left
               </span>

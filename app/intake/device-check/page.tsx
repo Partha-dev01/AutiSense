@@ -209,7 +209,7 @@ export default function DeviceCheckPage() {
                     fontSize: "0.88rem",
                     color:
                       check.status === "fail"
-                        ? "var(--peach-300)"
+                        ? "var(--peach-text)"
                         : "var(--text-secondary)",
                     lineHeight: 1.55,
                   }}
@@ -259,7 +259,7 @@ export default function DeviceCheckPage() {
             <p
               style={{
                 fontWeight: 700,
-                color: "var(--peach-300)",
+                color: "var(--peach-text)",
                 fontSize: "0.95rem",
                 lineHeight: 1.6,
                 marginBottom: 12,

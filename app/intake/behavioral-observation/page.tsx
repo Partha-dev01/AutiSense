@@ -165,7 +165,7 @@ export default function BehavioralObservationPage() {
               </span>
               <span style={{
                 fontWeight: 700, fontSize: "0.9rem",
-                color: timeLeft <= 10 ? "var(--peach-300)" : "var(--text-secondary)",
+                color: timeLeft <= 10 ? "var(--peach-text)" : "var(--text-secondary)",
               }}>
                 {timeLeft}s left
               </span>

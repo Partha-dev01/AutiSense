@@ -156,7 +156,7 @@ export default function MotorAssessmentPage() {
               </span>
               <span style={{
                 fontWeight: 700, fontSize: "0.9rem",
-                color: timeLeft <= 10 ? "var(--peach-300)" : "var(--text-secondary)",
+                color: timeLeft <= 10 ? "var(--peach-text)" : "var(--text-secondary)",
               }}>
                 {timeLeft}s left
               </span>
@@ -208,7 +208,7 @@ export default function MotorAssessmentPage() {
                 <div style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>Avg reaction</div>
               </div>
               <div style={{ textAlign: "center" }}>
-                <div style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--peach-300)" }}>{accuracy}%</div>
+                <div style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--peach-text)" }}>{accuracy}%</div>
                 <div style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>Accuracy</div>
               </div>
             </div>
