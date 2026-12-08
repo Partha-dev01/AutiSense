@@ -709,7 +709,7 @@ export default function CommunicationPage() {
               <div>
                 <div style={{
                   width: 48, height: 48, borderRadius: "50%", background: "var(--sage-500)",
-                  color: "white", display: "flex", alignItems: "center", justifyContent: "center",
+                  color: "var(--on-primary)", display: "flex", alignItems: "center", justifyContent: "center",
                   fontSize: "1.4rem", fontWeight: 700, margin: "0 auto 12px",
                 }}>
                   {"\u2713"}

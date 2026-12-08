@@ -24,9 +24,11 @@ const POOL = [..."ABCDEFGHIJ", ..."0123456789"];
 const GAME_DURATION = 30; // seconds
 const NICE_WORDS = ["Nice!", "Great!", "Awesome!", "Super!", "Yes!"];
 
+// Bubbles stay pastel with dark letters in both themes, so the letter is always readable.
+const BUBBLE_TEXT = "#2d3a30";
 const BUBBLE_COLORS = [
-  "var(--sage-200)", "var(--sage-300)", "var(--sky-200)", "var(--sky-300)",
-  "var(--peach-100)", "var(--peach-200)", "#d1c4e9", "#c5e1a5", "#ffe0b2", "#b3e5fc",
+  "#c4d9c9", "#98bea0", "#c3d8f6", "#93b8ef",
+  "#fce8df", "#f8cbb8", "#d1c4e9", "#c5e1a5", "#ffe0b2", "#b3e5fc",
 ];
 
 function pickRandom<T>(arr: T[]): T {
@@ -345,7 +347,7 @@ export default function BubblePopPage() {
                     boxShadow: "0 4px 15px rgba(0,0,0,0.1), inset 0 -4px 8px rgba(0,0,0,0.06), inset 0 4px 8px rgba(255,255,255,0.4)",
                     display: "flex", alignItems: "center", justifyContent: "center",
                     fontFamily: "'Fredoka',sans-serif", fontWeight: 700, fontSize: "1.4rem",
-                    color: "var(--text-primary)", cursor: "pointer", padding: 0,
+                    color: BUBBLE_TEXT, cursor: "pointer", padding: 0,
                     animation: poppingId === bubble.id
                       ? "popBurst 0.3s ease-out forwards"
                       : shakingId === bubble.id

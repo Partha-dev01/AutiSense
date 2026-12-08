@@ -187,7 +187,7 @@ export default function UserMenu() {
                 cursor: "pointer",
                 fontSize: "0.88rem",
                 fontWeight: 600,
-                color: "#e74c3c",
+                color: "var(--danger)",
                 fontFamily: "inherit",
                 textAlign: "left",
               }}

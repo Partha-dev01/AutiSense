@@ -351,7 +351,7 @@ export default function NearbyHelpPage() {
                 fontWeight: view === t.value ? 700 : 500,
                 fontFamily: "'Fredoka',sans-serif",
                 background: view === t.value ? "var(--sage-600)" : "var(--card)",
-                color: view === t.value ? "#fff" : "var(--text-secondary)",
+                color: view === t.value ? "var(--on-primary)" : "var(--text-secondary)",
                 border: "1px solid var(--border)",
                 borderRadius: "var(--r-full)",
                 minHeight: 36,
@@ -507,7 +507,7 @@ export default function NearbyHelpPage() {
                   {"isLive" in item && item.isLive && (
                     <span style={{
                       fontSize: "0.6rem", fontWeight: 700, padding: "2px 6px",
-                      borderRadius: "var(--r-full)", background: "var(--sage-500)", color: "#fff",
+                      borderRadius: "var(--r-full)", background: "var(--sage-500)", color: "var(--on-primary)",
                     }}>
                       Live
                     </span>
@@ -528,7 +528,7 @@ export default function NearbyHelpPage() {
                       padding: "2px 8px",
                       borderRadius: "var(--r-full)",
                       background: item.badgeColor + "18",
-                      color: item.badgeColor,
+                      color: `color-mix(in srgb, ${item.badgeColor} var(--badge-mix), white)`,
                       whiteSpace: "nowrap",
                     }}
                   >

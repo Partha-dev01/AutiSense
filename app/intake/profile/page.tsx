@@ -195,7 +195,7 @@ export default function IntakeStartPage() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "white",
+              color: "var(--on-primary)",
               fontSize: "1rem",
               fontWeight: 700,
               transition: "all 350ms var(--ease)",

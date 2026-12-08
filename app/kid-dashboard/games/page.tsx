@@ -71,7 +71,7 @@ export default function KidGamesHubPage() {
             fontSize: "0.65rem",
             fontWeight: 700,
             background: "var(--sage-500)",
-            color: "white",
+            color: "var(--on-primary)",
             padding: "2px 8px",
             borderRadius: "var(--r-full)",
             fontFamily: "'Fredoka',sans-serif",

@@ -319,7 +319,7 @@ function ReportPage() {
                     display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.2rem",
                   }}>{"\u{1F4CA}"}</div>
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: "0.9rem" }}>Quick Summary</div>
+                    <div style={{ fontWeight: 700, fontSize: "0.9rem", color: "var(--text-primary)" }}>Quick Summary</div>
                     <div style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>
                       Behavioral Analysis &middot; Quick Summary
                     </div>
@@ -345,7 +345,7 @@ function ReportPage() {
                     display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.2rem",
                   }}>{"\u{1F4CB}"}</div>
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: "0.9rem" }}>Full Clinical Report</div>
+                    <div style={{ fontWeight: 700, fontSize: "0.9rem", color: "var(--text-primary)" }}>Full Clinical Report</div>
                     <div style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>
                       DSM-5 Aligned &middot; Full Clinical Report
                     </div>

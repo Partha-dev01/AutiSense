@@ -325,7 +325,7 @@ export default function ProgressPage() {
                 <div style={{ fontSize: "1.1rem", fontFamily: fredoka, fontWeight: 600, color: "var(--text-primary)", marginBottom: 8 }}>No games played today</div>
                 <p style={{ color: "var(--text-secondary)", fontSize: "0.85rem", margin: "0 0 16px" }}>Let&apos;s play!</p>
                 <Link href="/kid-dashboard/games" className="btn" style={{
-                  display: "inline-block", padding: "10px 24px", background: "var(--sage-500)", color: "white",
+                  display: "inline-block", padding: "10px 24px", background: "var(--sage-500)", color: "var(--on-primary)",
                   borderRadius: "var(--r-full)", fontFamily: fredoka, fontWeight: 600, fontSize: "0.88rem", textDecoration: "none",
                 }}>Go to Games</Link>
               </div>
@@ -351,7 +351,7 @@ export default function ProgressPage() {
                   const bg = c === 0 ? "var(--sage-100)" : c <= 2 ? "var(--sage-300)" : "var(--sage-500)";
                   return (
                     <div key={day} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-                      <div style={{ width: 32, height: 32, borderRadius: "50%", background: bg, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.7rem", fontWeight: 700, color: c > 0 ? "white" : "var(--text-secondary)", transition: "background 300ms var(--ease)" }}>{c}</div>
+                      <div style={{ width: 32, height: 32, borderRadius: "50%", background: bg, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.7rem", fontWeight: 700, color: c > 2 ? "var(--on-primary)" : c > 0 ? "white" : "var(--text-secondary)", transition: "background 300ms var(--ease)" }}>{c}</div>
                       <span style={{ fontSize: "0.68rem", color: "var(--text-secondary)" }}>{day}</span>
                     </div>
                   );

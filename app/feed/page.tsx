@@ -256,7 +256,7 @@ export default function FeedPage() {
                       category === c.value
                         ? "var(--sage-500)"
                         : "var(--sage-100)",
-                    color: category === c.value ? "white" : "var(--sage-600)",
+                    color: category === c.value ? "var(--on-primary)" : "var(--sage-600)",
                     border: "1.5px solid",
                     borderColor:
                       category === c.value
@@ -335,7 +335,7 @@ export default function FeedPage() {
                 cursor: "pointer",
                 background:
                   filter === c.value ? "var(--sage-500)" : "var(--sage-100)",
-                color: filter === c.value ? "white" : "var(--sage-600)",
+                color: filter === c.value ? "var(--on-primary)" : "var(--sage-600)",
                 border: "1.5px solid",
                 borderColor:
                   filter === c.value ? "var(--sage-500)" : "var(--sage-200)",
@@ -537,13 +537,13 @@ export default function FeedPage() {
           onClick={() => setShowCompose(true)}
           style={{
             position: "fixed",
-            bottom: 24,
+            bottom: "calc(88px + env(safe-area-inset-bottom, 0px))", // clear of the bottom menu
             right: 24,
             width: 56,
             height: 56,
             borderRadius: "50%",
             background: "var(--sage-500)",
-            color: "white",
+            color: "var(--on-primary)",
             border: "none",
             cursor: "pointer",
             display: "flex",
@@ -551,7 +551,7 @@ export default function FeedPage() {
             justifyContent: "center",
             boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
             transition: "transform 200ms var(--ease), box-shadow 200ms var(--ease)",
-            zIndex: 50,
+            zIndex: 100,
           }}
           onMouseEnter={(e) => {
             (e.currentTarget as HTMLElement).style.transform = "scale(1.1)";

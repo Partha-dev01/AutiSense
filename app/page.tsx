@@ -467,7 +467,7 @@ export default function LandingPage() {
                   height: 52,
                   borderRadius: "50%",
                   background: "var(--sage-500)",
-                  color: "white",
+                  color: "var(--on-primary)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -600,7 +600,7 @@ export default function LandingPage() {
               fontFamily: "'Fredoka',sans-serif",
               fontWeight: 600,
               fontSize: "1.7rem",
-              color: "white",
+              color: "var(--on-primary)",
               marginBottom: 14,
             }}
           >
@@ -608,7 +608,8 @@ export default function LandingPage() {
           </h2>
           <p
             style={{
-              color: "rgba(255,255,255,0.82)",
+              color: "var(--on-primary)",
+              opacity: 0.82,
               marginBottom: 28,
               lineHeight: 1.7,
             }}
@@ -620,7 +621,7 @@ export default function LandingPage() {
             href="/intake/profile"
             className="btn"
             style={{
-              background: "white",
+              background: "var(--on-primary)",
               color: "var(--sage-600)",
               fontFamily: "'Fredoka',sans-serif",
               fontSize: "1.1rem",

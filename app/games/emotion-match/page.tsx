@@ -244,8 +244,8 @@ export default function EmotionQuizPage() {
                     color = "var(--sage-700)";
                   } else if (isSelected && !isCorrectAnswer) {
                     bg = "var(--feature-peach, #ffe0d0)";
-                    borderColor = "#e74c3c";
-                    color = "#c0392b";
+                    borderColor = "var(--danger)";
+                    color = "var(--danger-strong)";
                   }
                 }
 
@@ -273,7 +273,7 @@ export default function EmotionQuizPage() {
             {feedback && (
               <div style={{
                 textAlign: "center", marginTop: 18, fontFamily: fredoka, fontWeight: 600, fontSize: "1rem",
-                color: feedback === "correct" ? "var(--sage-600)" : "#e74c3c",
+                color: feedback === "correct" ? "var(--sage-600)" : "var(--danger)",
               }}>
                 {feedback === "correct" ? "That\u2019s right! \uD83C\uDF89" : `The answer is ${scenario.correct} ${EMOTION_EMOJIS[scenario.correct]}`}
               </div>

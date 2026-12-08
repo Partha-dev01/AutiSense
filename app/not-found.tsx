@@ -43,7 +43,7 @@ export default function NotFound() {
           style={{
             padding: "12px 28px",
             background: "var(--sage-500, #4d8058)",
-            color: "white",
+            color: "var(--on-primary, white)",
             borderRadius: "12px",
             fontSize: "1rem",
             fontWeight: 600,

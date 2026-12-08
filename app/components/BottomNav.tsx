@@ -16,6 +16,21 @@ export default function BottomNav() {
   const pathname = usePathname();
 
   return (
+    <>
+    {/* Fades page content out behind the bar, so cards never look cut off by it */}
+    <div
+      aria-hidden="true"
+      style={{
+        position: "fixed",
+        left: 0,
+        right: 0,
+        bottom: 0,
+        height: "calc(112px + env(safe-area-inset-bottom, 0px))",
+        zIndex: 99,
+        pointerEvents: "none",
+        background: "linear-gradient(to top, var(--bg) 55%, transparent)",
+      }}
+    />
     <nav
       aria-label="Bottom navigation"
       style={{
@@ -24,8 +39,9 @@ export default function BottomNav() {
         left: "50%",
         transform: "translateX(-50%)",
         zIndex: 100,
-        background: "var(--card)",
-        borderTop: "1px solid var(--border)",
+        background: "var(--bottom-nav-bg)",
+        border: "1px solid var(--bottom-nav-edge)",
+        borderBottom: "none",
         borderRadius: "20px 20px 0 0",
         display: "flex",
         justifyContent: "space-around",
@@ -34,7 +50,7 @@ export default function BottomNav() {
         width: "100%",
         maxWidth: 600,
         paddingBottom: "max(8px, env(safe-area-inset-bottom, 8px))",
-        boxShadow: "0 -2px 12px rgba(0,0,0,0.06)",
+        boxShadow: "0 -4px 18px rgba(0,0,0,0.12)",
       }}
     >
       {tabs.map((tab) => {
@@ -53,7 +69,7 @@ export default function BottomNav() {
               alignItems: "center",
               gap: 4,
               textDecoration: "none",
-              color: isActive ? "var(--sage-600)" : "var(--text-muted)",
+              color: isActive ? "var(--sage-600)" : "var(--text-secondary)",
               minWidth: 56,
               minHeight: 56,
               justifyContent: "center",
@@ -76,5 +92,6 @@ export default function BottomNav() {
         );
       })}
     </nav>
+    </>
   );
 }

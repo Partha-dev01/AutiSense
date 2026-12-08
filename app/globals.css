@@ -65,6 +65,7 @@
   --sage-700: #2a4a32;
 
   --sky-100: #e8f0fb;
+  --sky-200: #c3d8f6;
   --sky-300: #93b8ef;
   --sky-400: #5a9be6;
   --peach-100: #fce8df;
@@ -88,7 +89,16 @@
   --text-secondary: #5a7060;
   --text-muted: #9ab09f;
 
+  /* Text/icons on sage-400..600 and peach-300 fills */
+  --on-primary: #ffffff;
+  --danger: #e74c3c;
+  --danger-strong: #c0392b;
+  --warn: #c48a30;
+  --badge-mix: 100%;
+
   --nav-bg: rgba(253, 249, 243, 0.94);
+  --bottom-nav-bg: #ffffff;
+  --bottom-nav-edge: #c4d9c9;
   --shadow-sm: 0 2px 10px rgba(45, 58, 48, 0.06);
   --shadow-md: 0 6px 24px rgba(45, 58, 48, 0.09);
 
@@ -106,51 +116,62 @@
    DARK THEME
 ══════════════════════════════════════════ */
 [data-theme="dark"] {
-  --sage-50: #0d1f12;
-  --sage-100: #152a1a;
-  --sage-200: #1f3d26;
-  --sage-300: #2d5e38;
-  --sage-400: #4a8a5a;
-  --sage-500: #60a870;
-  --sage-600: #7dc48e;
-  --sage-700: #a4d4b0;
+  /* "Bedtime Sky": soft navy with muted colour tiles. No pure black or white;
+     text pairs are kept at WCAG AA (4.5:1) or better. */
+  --sage-50: #28324a;
+  --sage-100: #334560;
+  --sage-200: #3f5a6c;
+  --sage-300: #4f7a62;
+  --sage-400: #74ab88;
+  --sage-500: #8cc9a0;
+  --sage-600: #a8dcb7;
+  --sage-700: #c6ebd0;
 
-  --sky-100: #0f1e2e;
-  --sky-300: #4a7eb5;
-  --sky-400: #6da0d0;
-  --peach-100: #2a1510;
-  --peach-200: #6e3525;
-  --peach-300: #c4754a;
-  --sand-100: #1e1a14;
-  --lavender-100: #1a152a;
+  --sky-100: #2a4258;
+  --sky-200: #4a6c96;
+  --sky-300: #8fbde6;
+  --sky-400: #a9cdf0;
+  --peach-100: #56392f;
+  --peach-200: #945f4b;
+  --peach-300: #f0b496;
+  --sand-100: #3a342a;
+  --lavender-100: #423a60;
 
-  --feature-green: #152a1a;
-  --feature-blue: #0f1e2e;
-  --feature-peach: #2a1510;
-  --feature-lavender: #1a152a;
+  --feature-green: #3a6657;
+  --feature-blue: #3a5c8a;
+  --feature-peach: #84534a;
+  --feature-lavender: #62529a;
 
-  --bg: #0a120d;
-  --bg-secondary: #0d1710;
-  --card: #101a13;
-  --border: #1e3024;
-  --border-focus: #4a8a5a;
+  --bg: #20263a;
+  --bg-secondary: #262d44;
+  --card: #2e3650;
+  --border: #465072;
+  --border-focus: #8cc9a0;
 
-  --text-primary: #d4e8da;
-  --text-secondary: #7aaa86;
-  --text-muted: #3d6047;
+  --text-primary: #f3f3fa;
+  --text-secondary: #d8ddf0;
+  --text-muted: #b4bcd8;
 
-  --nav-bg: rgba(10, 18, 13, 0.95);
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.4);
+  --on-primary: #14202e;
+  --danger: #ffa79a;
+  --danger-strong: #ffe0da;
+  --warn: #e8bd6a;
+  --badge-mix: 45%;
 
-  --bg-card: #101a13;
-  --border-card: #1e3024;
-  --bg-elevated: #152a1a;
-  --peach-50: #1e1210;
+  --nav-bg: rgba(32, 38, 58, 0.95);
+  --bottom-nav-bg: #39436a;
+  --bottom-nav-edge: #5f6c9c;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.25);
 
-  --orb-bg: linear-gradient(135deg, #152a1a, #0f1e2e);
+  --bg-card: #2e3650;
+  --border-card: #465072;
+  --bg-elevated: #374060;
+  --peach-50: #3d2d27;
+
+  --orb-bg: linear-gradient(135deg, #3a6657, #3a5c8a);
   --orb-glow: rgba(96, 168, 112, 0.22);
-  --orb-ring: rgba(96, 168, 112, 0.18);
+  --orb-ring: rgba(140, 201, 160, 0.24);
 }
 
 /* ══════════════════════════════════════════
@@ -312,11 +333,11 @@ body {
 }
 .step-dot.done {
   background: var(--sage-400);
-  color: white;
+  color: var(--on-primary);
 }
 .step-dot.active {
   background: var(--sage-600);
-  color: white;
+  color: var(--on-primary);
   box-shadow: 0 0 0 5px var(--orb-ring);
 }
 .step-dot.upcoming {
@@ -392,7 +413,7 @@ body {
 }
 .btn-primary {
   background: var(--sage-500);
-  color: white;
+  color: var(--on-primary);
   box-shadow: 0 4px 16px rgba(77, 128, 88, 0.28);
 }
 .btn-primary:hover {
@@ -477,7 +498,7 @@ body {
 .choice-card.selected .radio-dot {
   background: var(--sage-500);
   border-color: var(--sage-500);
-  color: white;
+  color: var(--on-primary);
   font-size: 0.8rem;
 }
 
@@ -587,11 +608,11 @@ body {
 }
 .check-icon.pass {
   background: var(--sage-400);
-  color: white;
+  color: var(--on-primary);
 }
 .check-icon.fail {
   background: var(--peach-300);
-  color: white;
+  color: var(--on-primary);
 }
 .check-icon.checking {
   background: transparent;
@@ -783,7 +804,7 @@ body {
   height: 30px;
   border-radius: 50%;
   background: var(--sage-500);
-  color: white;
+  color: var(--on-primary);
   display: flex;
   align-items: center;
   justify-content: center;

@@ -18,7 +18,7 @@ const STEP_IDX = STEP_INDEX.summary;
 
 function scoreLabel(score: number): { label: string; color: string } {
   if (score >= 70) return { label: "In range", color: "var(--sage-500)" };
-  if (score >= 45) return { label: "Some indicators", color: "#c48a30" };
+  if (score >= 45) return { label: "Some indicators", color: "var(--warn)" };
   return { label: "Needs attention", color: "var(--peach-300)" };
 }
 
@@ -387,7 +387,7 @@ function SummaryPage() {
                 pctVal >= 55
                   ? "var(--sage-400)"
                   : pctVal >= 35
-                    ? "#c48a30"
+                    ? "var(--warn)"
                     : "var(--peach-300)";
               return (
                 <div
@@ -545,7 +545,7 @@ function SummaryPage() {
                 </h2>
                 <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginBottom: 12 }}>
                   <div style={{ textAlign: "center", flex: "1 1 80px" }}>
-                    <div style={{ fontSize: "1.4rem", fontWeight: 700, fontFamily: "'Fredoka',sans-serif", color: aggregate.avgAsdRisk >= 0.7 ? "var(--peach-300)" : aggregate.avgAsdRisk >= 0.4 ? "#c48a30" : "var(--sage-500)" }}>
+                    <div style={{ fontSize: "1.4rem", fontWeight: 700, fontFamily: "'Fredoka',sans-serif", color: aggregate.avgAsdRisk >= 0.7 ? "var(--peach-300)" : aggregate.avgAsdRisk >= 0.4 ? "var(--warn)" : "var(--sage-500)" }}>
                       {Math.round(aggregate.avgAsdRisk * 100)}%
                     </div>
                     <div style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>ASD Risk</div>
