@@ -23,6 +23,8 @@ export interface SyncQueueEntry {
   sessionId: string;
   queuedAt: number;
   retryCount: number;
+  /** The parent agreed to upload this screening (missing = never asked). */
+  consent?: boolean;
 }
 
 export class AutiSenseDB extends Dexie {

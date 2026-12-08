@@ -6,7 +6,8 @@ import Link from "next/link";
 import { Eye, Hand, Mic, AlertCircle } from "lucide-react";
 import { aggregateBiomarkers } from "../../lib/db/biomarker.repository";
 import { getSession, completeSession } from "../../lib/db/session.repository";
-import { isOnline, flushSyncQueue } from "../../lib/sync/sync";
+import { hasUploadConsent } from "../../lib/db/sync.repository";
+import { uploadSession } from "../../lib/sync/sync";
 import type { BiomarkerAggregate } from "../../types/biomarker";
 import type { Session } from "../../types/session";
 import { useTheme } from "../../hooks/useTheme";
@@ -44,7 +45,7 @@ function SummaryPage() {
   const [aggregate, setAggregate] = useState<BiomarkerAggregate | null>(null);
   const [loading, setLoading] = useState(true);
   const [syncStatus, setSyncStatus] = useState<
-    "idle" | "syncing" | "done" | "offline"
+    "idle" | "syncing" | "done" | "waiting"
   >("idle");
 
   // Load data from IndexedDB
@@ -76,25 +77,12 @@ function SummaryPage() {
     load();
   }, [sessionId]);
 
-  // Try to sync when online (only if user consented at Stage 10)
+  // Upload this screening, and only if the parent agreed to it in the last step
   const triggerSync = useCallback(async () => {
-    let consent = true;
-    try {
-      consent = localStorage.getItem("autisense-sync-consent") !== "no";
-    } catch { /* default to yes */ }
-
-    if (!consent) {
-      setSyncStatus("idle");
-      return;
-    }
-    if (!isOnline()) {
-      setSyncStatus("offline");
-      return;
-    }
+    if (!sessionId || !(await hasUploadConsent(sessionId))) return;
     setSyncStatus("syncing");
-    await flushSyncQueue();
-    setSyncStatus("done");
-  }, []);
+    setSyncStatus((await uploadSession(sessionId)) ? "done" : "waiting");
+  }, [sessionId]);
 
   useEffect(() => {
     if (!loading && session) triggerSync();
@@ -206,13 +194,13 @@ function SummaryPage() {
               background:
                 syncStatus === "done"
                   ? "var(--sage-50)"
-                  : syncStatus === "offline"
+                  : syncStatus === "waiting"
                     ? "var(--sky-100)"
                     : "var(--sand-100)",
               border: `2px solid ${
                 syncStatus === "done"
                   ? "var(--sage-300)"
-                  : syncStatus === "offline"
+                  : syncStatus === "waiting"
                     ? "var(--sky-300)"
                     : "var(--sage-200)"
               }`,
@@ -234,10 +222,10 @@ function SummaryPage() {
                 cloud
               </>
             )}
-            {syncStatus === "offline" && (
+            {syncStatus === "waiting" && (
               <>
-                <span style={{ fontSize: "1rem" }}>📴</span> Offline — results
-                saved locally, will sync when reconnected
+                <span style={{ fontSize: "1rem" }}>📴</span> Saved on this device.
+                You can upload it later from the home page.
               </>
             )}
           </div>

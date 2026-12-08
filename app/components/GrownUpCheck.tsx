@@ -54,7 +54,7 @@ export default function GrownUpCheck({ action, onPass, onCancel }: Props) {
         autoComplete="off"
         autoFocus
         maxLength={4}
-        style={{ textAlign: "center", maxWidth: 160, margin: "0 auto", display: "block" }}
+        style={{ textAlign: "center", maxWidth: 160, margin: "0 auto", display: "block", scrollMarginBottom: 220 /* clear of the bottom menu */ }}
       />
       <p role="alert" style={{ minHeight: 24, fontSize: "0.85rem", color: "var(--text-secondary)", margin: "8px 0" }}>
         {wrong ? "Not quite. Here is another one." : ""}

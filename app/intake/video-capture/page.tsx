@@ -6,6 +6,7 @@ import DetectorVideoCanvas from "../../components/DetectorVideoCanvas";
 import DetectorResultsPanel from "../../components/DetectorResultsPanel";
 import { useDetectorInference } from "../../hooks/useDetectorInference";
 import { addBiomarker } from "../../lib/db/biomarker.repository";
+import { setUploadConsent } from "../../lib/db/sync.repository";
 import { getCurrentSessionId } from "../../lib/session/currentSession";
 import { getUserMediaWithFallback, getCameraErrorMessage } from "../../lib/camera/cameraUtils";
 import type { PipelineResult } from "../../types/inference";
@@ -476,10 +477,8 @@ export default function VideoCapturePage() {
                         : undefined,
                     }).catch(() => {});
                   }
-                  // Store consent preference for the summary page
-                  try {
-                    localStorage.setItem("autisense-sync-consent", consentToSync ? "yes" : "no");
-                  } catch { /* localStorage unavailable */ }
+                  // The choice belongs to this screening only
+                  if (sid) await setUploadConsent(sid, consentToSync).catch(() => {});
                   const sessionId = sid ? `?sessionId=${sid}` : "";
                   router.push(`/intake/summary${sessionId}`);
                 }}>

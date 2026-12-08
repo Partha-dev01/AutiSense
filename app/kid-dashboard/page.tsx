@@ -8,6 +8,7 @@ import { getStreak } from "../lib/db/streak.repository";
 import { getTodayActivity, getRecentGameIds } from "../lib/db/gameActivity.repository";
 import StreakBadge from "../components/StreakBadge";
 import MyDayCard from "../components/MyDayCard";
+import WaitingUploads from "../components/WaitingUploads";
 import NavLogo from "../components/NavLogo";
 import UserMenu from "../components/UserMenu";
 import ThemeToggle from "../components/ThemeToggle";
@@ -236,6 +237,9 @@ export default function KidDashboardPage() {
 
         {/* My Day */}
         <MyDayCard childId={activeChildId} />
+
+        {/* Screenings not uploaded (for grown-ups) */}
+        <WaitingUploads />
 
         {/* Quick Links */}
         <div
