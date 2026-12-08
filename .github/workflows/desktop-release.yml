@@ -3,7 +3,7 @@
 # Builds the self-contained Electron wrapper in ./electron with electron-builder
 # and publishes the per-OS installers to the GitHub Release for the pushed tag:
 #   - windows-latest -> NSIS .exe
-#   - ubuntu-latest  -> .deb + .AppImage
+#   - ubuntu-24.04   -> .deb + .AppImage (pinned: ubuntu-latest is now 26.04)
 #   - macos-latest   -> .dmg
 # electron-builder auto-detects the runner OS and builds the targets configured
 # in electron/electron-builder.yml, then uploads them to the release (it reads
@@ -41,7 +41,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        os: [windows-latest, ubuntu-24.04, macos-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
 

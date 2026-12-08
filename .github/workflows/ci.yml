@@ -17,7 +17,8 @@ permissions:
 
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest became 26.04, which Playwright 1.58 cannot install browsers on.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     # Only run full CI on PRs from the same repo (not forks) or direct pushes
