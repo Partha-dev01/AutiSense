@@ -22,7 +22,12 @@ on:
   push:
     tags:
       - "v*"
+  # Build again for a tag that exists already (e.g. after fixing this file).
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag, e.g. v1.2.3"
+        required: true
 
 permissions:
   contents: write
@@ -36,6 +41,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          ref: ${{ inputs.tag || github.ref }}
 
       - name: Setup JDK 17
         uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
@@ -48,12 +55,14 @@ jobs:
         with:
           node-version: 20
 
+      # 4.0.2+: Google removed the SDK's "tools" package, which 4.0.1 still asks for.
       - name: Setup Android SDK
-        uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699 # v4.0.1
+        uses: android-actions/setup-android@7731365548f3f81c15d4c49c8f1d29101e02cdcf # v4.0.2
 
-      # Pinned: the version that built v1.2.2, and this tool handles the signing key.
+      # Pinned to what built v1.2.2: this tool handles the signing key. --before also
+      # pins its dependencies (the CLI alone would pull in the newest core library).
       - name: Install Bubblewrap CLI
-        run: npm i -g @bubblewrap/cli@1.24.1
+        run: npm i -g @bubblewrap/cli@1.24.1 --before=2026-06-09
 
       - name: Configure Bubblewrap (non-interactive JDK + SDK)
         run: |
@@ -65,6 +74,9 @@ jobs:
           cat > "$HOME/.bubblewrap/config.json" <<EOF
           {"jdkPath":"$JAVA_HOME","androidSdkPath":"$ANDROID_SDK_ROOT"}
           EOF
+          # Bubblewrap only accepts an SDK with a "tools" or "bin" folder. "tools" is
+          # gone (see above), so point "bin" to the command-line tools.
+          ln -sfn "$(dirname "$(command -v sdkmanager)")" "$ANDROID_SDK_ROOT/bin"
 
       - name: Restore signing keystore
         env:
@@ -104,8 +116,7 @@ jobs:
         with:
           # Publish to the release for the pushed tag (e.g. v1.2.0), matching the
           # desktop workflow. On a v* tag push github.ref_name is the tag name.
-          # (workflow_dispatch has no tag ref — cut releases via a tag push.)
-          tag_name: ${{ github.ref_name }}
+          tag_name: ${{ inputs.tag || github.ref_name }}
           files: |
             twa/app-release-signed.apk
             twa/app-release-bundle.aab
