@@ -21,9 +21,9 @@
     "path": "../android.keystore",
     "alias": "autisense"
   },
-  "appVersionName": "1.2.2",
-  "appVersion": "1.2.2",
-  "appVersionCode": 5,
+  "appVersionName": "1.2.3",
+  "appVersion": "1.2.3",
+  "appVersionCode": 6,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://autisense.imaginaerium.in/manifest.webmanifest",

@@ -51,8 +51,9 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699 # v4.0.1
 
+      # Pinned: the version that built v1.2.2, and this tool handles the signing key.
       - name: Install Bubblewrap CLI
-        run: npm i -g @bubblewrap/cli
+        run: npm i -g @bubblewrap/cli@1.24.1
 
       - name: Configure Bubblewrap (non-interactive JDK + SDK)
         run: |
