@@ -368,7 +368,7 @@ export default function SpeechPracticePage() {
             }}>
               <span>Item {wordIdx + 1} of {words.length}</span>
               <span>Score: {score}</span>
-              <span>{Math.floor(elapsed / 1000)}s</span>
+              <span className="game-clock">{Math.floor(elapsed / 1000)}s</span>
             </div>
 
             {/* Stage label */}

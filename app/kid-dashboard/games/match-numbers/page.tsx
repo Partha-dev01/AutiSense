@@ -198,7 +198,7 @@ export default function MatchNumbersPage() {
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 20, fontSize: "0.9rem", color: "var(--text-secondary)", fontWeight: 600 }}>
               <span>Round {roundIndex + 1}/{totalRounds}</span>
               <span>Correct: {correctCount}</span>
-              <span>{Math.floor(elapsed / 1000)}s</span>
+              <span className="game-clock">{Math.floor(elapsed / 1000)}s</span>
             </div>
 
             {/* Numeral prompt */}

@@ -210,7 +210,7 @@ export default function SortingGamePage() {
                 {currentIndex + 1} / {total}
               </span>
               <span>Correct: {correct}</span>
-              <span>{Math.floor(elapsed / 1000)}s</span>
+              <span className="game-clock">{Math.floor(elapsed / 1000)}s</span>
             </div>
 
             {/* Category counts */}

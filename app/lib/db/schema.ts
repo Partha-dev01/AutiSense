@@ -4,6 +4,7 @@ import type { Biomarker } from "../../types/biomarker";
 import type { ChildProfile } from "../../types/childProfile";
 import type { FeedPost, FeedReaction } from "../../types/feedPost";
 import type { GameActivity, Streak, WeeklyReport, ChatSession } from "../../types/gameActivity";
+import type { DayPlan } from "../../types/dayPlan";
 
 //sessions       — one row per screening session
 //biomarkers     — multiple rows per session (one per task screen pass)
@@ -15,6 +16,7 @@ import type { GameActivity, Streak, WeeklyReport, ChatSession } from "../../type
 //streaks        — one row per child tracking daily play streaks
 //weeklyReports  — generated weekly progress summaries
 //chatHistory    — AI chat conversation logs
+//dayPlans       — one My Day picture schedule per child (never synced)
 
 export interface SyncQueueEntry {
   id?: number;
@@ -34,6 +36,7 @@ export class AutiSenseDB extends Dexie {
   streaks!: Table<Streak>;
   weeklyReports!: Table<WeeklyReport>;
   chatHistory!: Table<ChatSession>;
+  dayPlans!: Table<DayPlan, string>;
 
   constructor() {
     super("AutiSenseDB");
@@ -81,6 +84,8 @@ export class AutiSenseDB extends Dexie {
       weeklyReports: "++id, childId, weekStart",
       chatHistory: "++id, childId, createdAt",
     });
+    // v6: My Day picture schedules (the other tables carry over unchanged)
+    this.version(6).stores({ dayPlans: "childId" });
   }
 }
 

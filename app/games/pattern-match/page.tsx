@@ -8,6 +8,7 @@ import { updateStreak } from "../../lib/db/streak.repository";
 import NavLogo from "../../components/NavLogo";
 import ThemeToggle from "../../components/ThemeToggle";
 import { useTheme } from "../../hooks/useTheme";
+import { getCalmSettings } from "../../lib/calmSettings";
 
 type Screen = "start" | "play" | "result";
 
@@ -80,7 +81,7 @@ export default function PatternMatchPage() {
 
       // Timer logic for higher levels
       if (timerRef.current) clearInterval(timerRef.current);
-      if (level >= 3) {
+      if (level >= 3 && getCalmSettings().timers) {
         const seconds = Math.max(3, 8 - level);
         setTimer(seconds);
         timerRef.current = setInterval(() => {
@@ -231,7 +232,7 @@ export default function PatternMatchPage() {
                 Round {round}/{maxRounds}
               </span>
               <span>Correct: {correct}</span>
-              <span>
+              <span className="game-clock">
                 {timer !== null ? (
                   <span style={{ color: timer <= 2 ? "var(--peach-300)" : "var(--text-secondary)" }}>
                     ⏱ {timer}s

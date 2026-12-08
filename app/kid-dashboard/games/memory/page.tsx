@@ -8,6 +8,7 @@ import { updateStreak } from "../../../lib/db/streak.repository";
 import NavLogo from "../../../components/NavLogo";
 import ThemeToggle from "../../../components/ThemeToggle";
 import { useTheme } from "../../../hooks/useTheme";
+import { getGameAudio } from "../../../lib/audio/gameAudio";
 
 type Screen = "start" | "play" | "result";
 
@@ -55,11 +56,13 @@ function getGridCols(): number {
 
 function playMatchSound() {
   try {
-    const ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+    const audio = getGameAudio();
+    if (!audio) return;
+    const { ctx, out } = audio;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(out);
     osc.type = "sine";
     osc.frequency.setValueAtTime(523, ctx.currentTime);
     osc.frequency.setValueAtTime(659, ctx.currentTime + 0.1);
@@ -243,7 +246,7 @@ export default function MemoryGamePage() {
             }}>
               <span>{matches} / {totalPairs} pairs</span>
               <span>Tries: {attempts}</span>
-              <span>{Math.floor(elapsed / 1000)}s</span>
+              <span className="game-clock">{Math.floor(elapsed / 1000)}s</span>
             </div>
 
             <div style={{

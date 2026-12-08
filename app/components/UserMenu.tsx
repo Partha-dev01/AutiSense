@@ -1,14 +1,19 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
+import Link from "next/link";
+import GrownUpCheck from "./GrownUpCheck";
 import { useAuth } from "../hooks/useAuth";
 import { clearAllLocalData, purgeOldLocalData } from "../lib/db/privacy";
+import { isGrownUpUnlocked } from "../lib/grownUp";
 
 export default function UserMenu() {
   const { user, isAuthenticated, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [checking, setChecking] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -33,6 +38,7 @@ export default function UserMenu() {
   }, []);
 
   const handleDeleteData = async () => {
+    setChecking(false);
     if (!window.confirm(
       "Delete ALL AutiSense data stored on this device (child profiles, screening results, chat history)? This cannot be undone.",
     )) return;
@@ -48,6 +54,17 @@ export default function UserMenu() {
 
   return (
     <div ref={menuRef} style={{ position: "relative" }}>
+      {checking && createPortal(
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Grown-up check"
+          style={{ position: "fixed", inset: 0, zIndex: 300, display: "flex", alignItems: "center", padding: 20, background: "rgba(0,0,0,0.5)" }}
+        >
+          <GrownUpCheck action="delete the data on this device" onPass={handleDeleteData} onCancel={() => setChecking(false)} />
+        </div>,
+        document.body,
+      )}
       <button
         onClick={() => setOpen((o) => !o)}
         aria-label="User menu"
@@ -145,9 +162,31 @@ export default function UserMenu() {
                 {user.email}
               </div>
             </div>
+            <Link
+              role="menuitem"
+              href="/kid-dashboard/settings"
+              onClick={() => setOpen(false)}
+              style={{
+                display: "block",
+                padding: "12px 16px",
+                borderBottom: "1px solid var(--border)",
+                fontSize: "0.82rem",
+                fontWeight: 600,
+                color: "var(--text-secondary)",
+                textDecoration: "none",
+              }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = "var(--sage-50, #f5f5f5)"; }}
+              onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
+            >
+              Calm settings
+            </Link>
             <button
               role="menuitem"
-              onClick={handleDeleteData}
+              onClick={() => {
+                setOpen(false);
+                if (isGrownUpUnlocked()) handleDeleteData();
+                else setChecking(true);
+              }}
               disabled={deleting}
               style={{
                 display: "flex",

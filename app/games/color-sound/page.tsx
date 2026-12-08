@@ -6,6 +6,7 @@ import { getDifficulty, saveDifficulty } from "../../lib/games/difficultyEngine"
 import { addGameActivity } from "../../lib/db/gameActivity.repository";
 import { updateStreak } from "../../lib/db/streak.repository";
 import { speakText } from "../../lib/audio/ttsHelper";
+import { getGameAudio } from "../../lib/audio/gameAudio";
 import NavLogo from "../../components/NavLogo";
 import ThemeToggle from "../../components/ThemeToggle";
 import { useTheme } from "../../hooks/useTheme";
@@ -27,24 +28,10 @@ const COLORS: ColorItem[] = [
   { name: "Orange", hex: "#ff8a65", frequency: 349 },
 ];
 
-let sharedAudioCtx: AudioContext | null = null;
-
-function getAudioCtx(): AudioContext | null {
-  try {
-    if (sharedAudioCtx && sharedAudioCtx.state !== "closed") {
-      if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
-      return sharedAudioCtx;
-    }
-    sharedAudioCtx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
-    return sharedAudioCtx;
-  } catch {
-    return null;
-  }
-}
-
 function playTone(frequency: number, duration: number = 400, onPlayingChange?: (playing: boolean) => void) {
-  const ctx = getAudioCtx();
-  if (!ctx) return;
+  const audio = getGameAudio();
+  if (!audio) return;
+  const { ctx, out } = audio;
   try {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
@@ -53,7 +40,7 @@ function playTone(frequency: number, duration: number = 400, onPlayingChange?: (
     gain.gain.setValueAtTime(0.3, ctx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration / 1000);
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(out);
     osc.start();
     osc.stop(ctx.currentTime + duration / 1000);
     if (onPlayingChange) {
@@ -110,7 +97,7 @@ export default function ColorSoundPage() {
 
   const startGame = useCallback(() => {
     // Initialize AudioContext on user gesture to avoid autoplay blocking
-    getAudioCtx();
+    getGameAudio();
     const config = getDifficulty("color-sound", "default");
     setMaxRounds(config.itemCount);
     setRound(1);
@@ -245,7 +232,7 @@ export default function ColorSoundPage() {
                 Round {round}/{maxRounds}
               </span>
               <span>Correct: {correct}</span>
-              <span>{Math.floor(elapsed / 1000)}s</span>
+              <span className="game-clock">{Math.floor(elapsed / 1000)}s</span>
             </div>
 
             <p

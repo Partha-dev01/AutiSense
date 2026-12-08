@@ -42,4 +42,5 @@ export async function updateProfile(
 /** Deletes a child profile by ID. */
 export async function deleteProfile(id: string): Promise<void> {
   await db.childProfiles.delete(id);
+  await db.dayPlans.delete(id);
 }

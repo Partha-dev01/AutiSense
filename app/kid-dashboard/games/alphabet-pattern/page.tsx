@@ -278,7 +278,7 @@ export default function AlphabetPatternPage() {
                 Round {roundIndex + 1}/{maxRounds}
               </span>
               <span>Correct: {correctCount}</span>
-              <span>{Math.floor(elapsed / 1000)}s</span>
+              <span className="game-clock">{Math.floor(elapsed / 1000)}s</span>
             </div>
 
             {/* Stage indicator */}

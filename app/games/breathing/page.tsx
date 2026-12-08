@@ -8,6 +8,7 @@ import { updateStreak } from "../../lib/db/streak.repository";
 import NavLogo from "../../components/NavLogo";
 import ThemeToggle from "../../components/ThemeToggle";
 import { useTheme } from "../../hooks/useTheme";
+import { getGameAudio } from "../../lib/audio/gameAudio";
 
 type Screen = "start" | "play" | "result";
 type BreathPhase = "inhale" | "hold" | "exhale" | "rest";
@@ -21,14 +22,16 @@ const PHASES: { phase: BreathPhase; label: string; duration: number }[] = [
 
 function startAmbientTone(): { stop: () => void } | null {
   try {
-    const ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+    const audio = getGameAudio();
+    if (!audio) return null;
+    const { ctx, out } = audio;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = "sine";
     osc.frequency.setValueAtTime(174, ctx.currentTime);
     gain.gain.setValueAtTime(0.05, ctx.currentTime);
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(out);
     osc.start();
     return {
       stop: () => {
@@ -188,11 +191,12 @@ export default function BreathingGamePage() {
               <span>
                 Cycle {cyclesCompleted + 1}/{totalCycles}
               </span>
-              <span>{Math.floor(elapsed / 1000)}s</span>
+              <span className="game-clock">{Math.floor(elapsed / 1000)}s</span>
             </div>
 
-            {/* Breathing circle */}
+            {/* Breathing circle: following its movement is the exercise, so it always moves */}
             <div
+              className="keep-motion"
               style={{
                 width: 200,
                 height: 200,

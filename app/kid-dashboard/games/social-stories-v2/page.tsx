@@ -283,7 +283,7 @@ export default function SocialStoriesV2Page() {
                 Story {currentIdx + 1} / {scenarios.length}
               </span>
               <span>Points: {totalPoints}</span>
-              <span>{Math.floor(elapsed / 1000)}s</span>
+              <span className="game-clock">{Math.floor(elapsed / 1000)}s</span>
             </div>
 
             <div

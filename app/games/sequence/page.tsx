@@ -8,6 +8,7 @@ import { updateStreak } from "../../lib/db/streak.repository";
 import NavLogo from "../../components/NavLogo";
 import ThemeToggle from "../../components/ThemeToggle";
 import { useTheme } from "../../hooks/useTheme";
+import { getGameAudio } from "../../lib/audio/gameAudio";
 
 type Screen = "start" | "play" | "result";
 type Phase = "showing" | "input" | "feedback";
@@ -21,7 +22,9 @@ const COLORS = [
 
 function playTone(frequency: number, duration: number = 300) {
   try {
-    const ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+    const audio = getGameAudio();
+    if (!audio) return;
+    const { ctx, out } = audio;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = "sine";
@@ -29,7 +32,7 @@ function playTone(frequency: number, duration: number = 300) {
     gain.gain.setValueAtTime(0.25, ctx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration / 1000);
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(out);
     osc.start();
     osc.stop(ctx.currentTime + duration / 1000);
   } catch { /* audio not available */ }
@@ -240,7 +243,7 @@ export default function SequenceGamePage() {
                     ? "Your turn!"
                     : "Wrong!"}
               </span>
-              <span>{Math.floor(elapsed / 1000)}s</span>
+              <span className="game-clock">{Math.floor(elapsed / 1000)}s</span>
             </div>
 
             <div

@@ -88,6 +88,8 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(cacheFirst(req, MODEL_CACHE, { ignoreSearch: true }));
   } else if (path.startsWith("/ort-wasm/")) {
     event.respondWith(networkThenCache(req, MODEL_CACHE));
+  } else if (path.startsWith("/_next/static/") && req.destination === "worker") {
+    event.respondWith(workerScript(req));
   } else if (path.startsWith("/_next/static/")) {
     event.respondWith(cacheFirst(req, STATIC_CACHE));
   } else if (path.startsWith("/fonts/") || CORE_ASSETS.includes(path)) {
@@ -263,6 +265,17 @@ async function cacheFirst(req, cacheName, matchOpts) {
   const res = await fetch(req);
   if (res && res.status === 200) cache.put(req, res.clone());
   return res;
+}
+
+/** Turbopack hands a web worker its settings in the address ("#params=…"). A saved
+ *  response brings its own address without them, and the camera worker then fails
+ *  to start. A rebuilt response has no address, so the requested one is used. */
+async function workerScript(req) {
+  const res = await cacheFirst(req, STATIC_CACHE);
+  const headers = new Headers(res.headers);
+  headers.delete("content-encoding"); // the body is already decoded
+  headers.delete("content-length");
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }
 
 async function cacheThenRefresh(event, path) {

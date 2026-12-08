@@ -7,6 +7,7 @@ import { listProfiles } from "../lib/db/childProfile.repository";
 import { getStreak } from "../lib/db/streak.repository";
 import { getTodayActivity, getRecentGameIds } from "../lib/db/gameActivity.repository";
 import StreakBadge from "../components/StreakBadge";
+import MyDayCard from "../components/MyDayCard";
 import NavLogo from "../components/NavLogo";
 import UserMenu from "../components/UserMenu";
 import ThemeToggle from "../components/ThemeToggle";
@@ -232,6 +233,9 @@ export default function KidDashboardPage() {
             </div>
           </div>
         </div>
+
+        {/* My Day */}
+        <MyDayCard childId={activeChildId} />
 
         {/* Quick Links */}
         <div

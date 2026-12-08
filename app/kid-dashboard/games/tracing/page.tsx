@@ -252,7 +252,7 @@ export default function TracingGamePage() {
           <div className="fade fade-2" style={{ textAlign: "center" }}>
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 16, fontSize: "0.9rem", color: "var(--text-secondary)", fontWeight: 600 }}>
               <span>Shape {shapeIdx + 1} of {shapes.length}</span>
-              <span>{Math.floor(elapsed / 1000)}s</span>
+              <span className="game-clock">{Math.floor(elapsed / 1000)}s</span>
             </div>
 
             <div style={{ fontFamily: "'Fredoka',sans-serif", fontWeight: 600, fontSize: "1.3rem", color: "var(--text-primary)", marginBottom: 14 }}>

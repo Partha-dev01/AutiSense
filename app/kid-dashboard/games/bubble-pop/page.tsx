@@ -8,6 +8,7 @@ import { updateStreak } from "../../../lib/db/streak.repository";
 import NavLogo from "../../../components/NavLogo";
 import ThemeToggle from "../../../components/ThemeToggle";
 import { useTheme } from "../../../hooks/useTheme";
+import { useCalmSettings } from "../../../hooks/useCalmSettings";
 
 type Screen = "start" | "play" | "result";
 
@@ -22,6 +23,7 @@ interface Bubble {
 
 const POOL = [..."ABCDEFGHIJ", ..."0123456789"];
 const GAME_DURATION = 30; // seconds
+const UNTIMED_ROUNDS = 10; // when clocks are off in Calm settings
 const NICE_WORDS = ["Nice!", "Great!", "Awesome!", "Super!", "Yes!"];
 
 // Bubbles stay pastel with dark letters in both themes, so the letter is always readable.
@@ -95,6 +97,9 @@ export default function BubblePopPage() {
   const bubbleCountRef = useRef(4);
   const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const gameActiveRef = useRef(false);
+  const { timers } = useCalmSettings();
+  const roundsRef = useRef(0);
+  const startedAtRef = useRef(0);
 
   const startRound = useCallback(() => {
     const t = pickRandom(POOL);
@@ -119,6 +124,8 @@ export default function BubblePopPage() {
     setTimeLeft(GAME_DURATION);
     setSaved(false);
     nextIdRef.current = 0;
+    roundsRef.current = 0;
+    startedAtRef.current = Date.now();
     gameActiveRef.current = true;
     setScreen("play");
     // Start first round
@@ -133,7 +140,7 @@ export default function BubblePopPage() {
 
   // Countdown timer
   useEffect(() => {
-    if (screen !== "play") return;
+    if (screen !== "play" || !timers) return;
     const iv = setInterval(() => {
       setTimeLeft((prev) => {
         if (prev <= 1) {
@@ -145,7 +152,7 @@ export default function BubblePopPage() {
       });
     }, 1000);
     return () => clearInterval(iv);
-  }, [screen]);
+  }, [screen, timers]);
 
   // Save results
   useEffect(() => {
@@ -157,9 +164,10 @@ export default function BubblePopPage() {
     const accuracy = total > 0 ? Math.round((score / total) * 100) : 0;
     const config = getDifficulty("bubble-pop", childId);
     saveDifficulty("bubble-pop", childId, accuracy);
-    addGameActivity(childId, "bubble-pop", accuracy, GAME_DURATION, config.level);
+    const seconds = timers ? GAME_DURATION : Math.round((Date.now() - startedAtRef.current) / 1000);
+    addGameActivity(childId, "bubble-pop", accuracy, seconds, config.level);
     updateStreak(childId);
-  }, [screen, saved, score, misses]);
+  }, [screen, saved, score, misses, timers]);
 
   const handleBubbleTap = useCallback((bubble: Bubble) => {
     if (!gameActiveRef.current || feedback || poppingId !== null) return;
@@ -169,6 +177,7 @@ export default function BubblePopPage() {
       setPoppingId(bubble.id);
       setScore((s) => s + 1);
       setRounds((r) => r + 1);
+      roundsRef.current += 1;
 
       // After pop animation (300ms), show feedback
       setTimeout(() => {
@@ -176,7 +185,10 @@ export default function BubblePopPage() {
         setFeedback(pickRandom(NICE_WORDS));
         // After feedback (600ms), spawn new round
         feedbackTimerRef.current = setTimeout(() => {
-          if (gameActiveRef.current) startRound();
+          if (!timers && roundsRef.current >= UNTIMED_ROUNDS) {
+            gameActiveRef.current = false;
+            setScreen("result");
+          } else if (gameActiveRef.current) startRound();
         }, 600);
       }, 300);
     } else {
@@ -185,7 +197,7 @@ export default function BubblePopPage() {
       setShakingId(bubble.id);
       setTimeout(() => setShakingId(null), 500);
     }
-  }, [target, feedback, poppingId, startRound]);
+  }, [target, feedback, poppingId, startRound, timers]);
 
   const totalAttempts = score + misses;
   const accuracy = totalAttempts > 0 ? Math.round((score / totalAttempts) * 100) : 0;
@@ -262,7 +274,9 @@ export default function BubblePopPage() {
               Bubble <em>Pop</em>
             </h1>
             <p className="subtitle">
-              Pop the right bubble as fast as you can! You have 30 seconds — how many rounds can you clear?
+              {timers
+                ? "Pop the right bubble as fast as you can! You have 30 seconds — how many rounds can you clear?"
+                : `Pop the right bubble. ${UNTIMED_ROUNDS} rounds, and you can take all the time you like.`}
             </p>
             <button onClick={startGame} className="btn btn-primary btn-full" style={{ maxWidth: 340 }}>
               Start Game
@@ -278,18 +292,18 @@ export default function BubblePopPage() {
               fontSize: "0.9rem", color: "var(--text-secondary)", fontWeight: 600,
             }}>
               <span>Score: <strong style={{ color: "var(--sage-500)", fontSize: "1.1rem" }}>{score}</strong></span>
-              <span>Round {rounds + 1}</span>
-              <span style={{
+              <span>Round {timers ? rounds + 1 : `${Math.min(rounds + 1, UNTIMED_ROUNDS)}/${UNTIMED_ROUNDS}`}</span>
+              {timers && <span style={{
                 fontWeight: 700, fontSize: "1.1rem",
                 color: timeLeft <= 5 ? "var(--peach-300)" : "var(--text-secondary)",
                 animation: timeLeft <= 5 ? "timerUrgent 0.6s ease-in-out infinite" : "none",
               }}>
                 {timeLeft}s
-              </span>
+              </span>}
             </div>
 
             {/* Timer bar */}
-            <div style={{
+            {timers && <div style={{
               height: 6, background: "var(--sage-100)", borderRadius: 3, overflow: "hidden", marginBottom: 14,
             }}>
               <div style={{
@@ -297,7 +311,7 @@ export default function BubblePopPage() {
                 background: timeLeft <= 5 ? "var(--peach-300)" : "var(--sage-500)",
                 borderRadius: 3, transition: "width 1s linear, background 0.3s",
               }} />
-            </div>
+            </div>}
 
             {/* Target prompt */}
             <div style={{
@@ -386,10 +400,10 @@ export default function BubblePopPage() {
                 <div style={statStyle}>{rounds}</div>
                 <div style={statLabel}>Rounds</div>
               </div>
-              <div className="card" style={{ padding: "18px 22px", textAlign: "center" }}>
-                <div style={{...statStyle, fontSize: "1.4rem"}}>{totalAttempts > 0 ? (GAME_DURATION / score).toFixed(1) : "--"}s</div>
+              {timers && <div className="card" style={{ padding: "18px 22px", textAlign: "center" }}>
+                <div style={{...statStyle, fontSize: "1.4rem"}}>{score > 0 ? (GAME_DURATION / score).toFixed(1) : "--"}s</div>
                 <div style={statLabel}>Avg Speed</div>
-              </div>
+              </div>}
             </div>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
               <button onClick={startGame} className="btn btn-primary" style={{ minWidth: 160 }}>

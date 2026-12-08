@@ -97,7 +97,8 @@ export default async function RootLayout({
         <script
           nonce={nonce}
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("autisense-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`,
+            // Theme and calm settings before the first paint (see app/lib/calmSettings.ts)
+            __html: `(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("autisense-theme");if(t)d.setAttribute("data-theme",t);var c=JSON.parse(s.getItem("autisense-calm-settings")||"{}")||{};if(c.classicDark===true)d.setAttribute("data-dark","classic");if(c.timers===false)d.setAttribute("data-timers","off");if(typeof c.lessMotion==="boolean"?c.lessMotion:matchMedia("(prefers-reduced-motion: reduce)").matches)d.setAttribute("data-motion","less")}catch(e){}})()`,
           }}
         />
         <script

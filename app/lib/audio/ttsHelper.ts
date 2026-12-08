@@ -3,6 +3,7 @@
  * falls back to browser speechSynthesis API.
  */
 import { IS_FOSS_BUILD } from "../foss";
+import { getCalmSettings } from "../calmSettings";
 
 let currentAudio: HTMLAudioElement | null = null;
 
@@ -23,6 +24,8 @@ export async function speakText(text: string): Promise<void> {
     window.speechSynthesis.cancel();
   }
 
+  if (!getCalmSettings().voice) return;
+
   // FOSS build: no Polly route — go straight to browser speechSynthesis.
   if (IS_FOSS_BUILD) {
     browserSpeak(text);
@@ -42,6 +45,7 @@ export async function speakText(text: string): Promise<void> {
       const url = URL.createObjectURL(blob);
       return new Promise<void>((resolve) => {
         const audio = new Audio(url);
+        audio.volume = getCalmSettings().volume;
         currentAudio = audio;
         audio.onended = () => {
           URL.revokeObjectURL(url);
@@ -81,6 +85,7 @@ function browserSpeak(text: string): Promise<void> {
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.rate = 0.85; // slightly slower for kids
     utterance.pitch = 1.1; // slightly higher pitch for friendliness
+    utterance.volume = getCalmSettings().volume;
     utterance.onend = () => resolve();
     utterance.onerror = () => resolve();
     speechSynthesis.speak(utterance);

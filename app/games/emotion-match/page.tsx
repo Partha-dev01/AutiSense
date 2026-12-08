@@ -8,6 +8,7 @@ import { updateStreak } from "../../lib/db/streak.repository";
 import NavLogo from "../../components/NavLogo";
 import ThemeToggle from "../../components/ThemeToggle";
 import { useTheme } from "../../hooks/useTheme";
+import { getGameAudio } from "../../lib/audio/gameAudio";
 
 const fredoka = "'Fredoka',sans-serif";
 
@@ -56,11 +57,13 @@ function shuffle<T>(arr: T[]): T[] {
 
 function playCorrectSound() {
   try {
-    const ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+    const audio = getGameAudio();
+    if (!audio) return;
+    const { ctx, out } = audio;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(out);
     osc.type = "sine";
     osc.frequency.setValueAtTime(523, ctx.currentTime);
     osc.frequency.setValueAtTime(659, ctx.currentTime + 0.12);
@@ -74,11 +77,13 @@ function playCorrectSound() {
 
 function playWrongSound() {
   try {
-    const ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+    const audio = getGameAudio();
+    if (!audio) return;
+    const { ctx, out } = audio;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(out);
     osc.type = "square";
     osc.frequency.setValueAtTime(200, ctx.currentTime);
     osc.frequency.setValueAtTime(150, ctx.currentTime + 0.15);
@@ -212,7 +217,7 @@ export default function EmotionQuizPage() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8, fontSize: "0.85rem", color: "var(--text-secondary)", fontWeight: 600 }}>
               <span>Question {current + 1} / {total}</span>
               <span>{correct} correct</span>
-              <span>{Math.floor(elapsed / 1000)}s</span>
+              <span className="game-clock">{Math.floor(elapsed / 1000)}s</span>
             </div>
             <div style={{ height: 6, borderRadius: 3, background: "var(--sage-100)", marginBottom: 28, overflow: "hidden" }}>
               <div style={{ width: `${(current / total) * 100}%`, height: "100%", borderRadius: 3, background: "var(--sage-500)", transition: "width 400ms ease" }} />
