@@ -110,9 +110,9 @@ function ReportPage() {
         flags: { socialCommunication: false, restrictedBehavior: false },
       };
 
-      // FOSS build: no Bedrock route — generate the report locally from the
-      // same deterministic templates the server uses when AI is unavailable.
-      if (IS_FOSS_BUILD) {
+      // FOSS build (no Bedrock route) or no connection: generate the report locally
+      // from the same deterministic templates the server uses when AI is unavailable.
+      if (IS_FOSS_BUILD || !navigator.onLine) {
         if (type === "summary") {
           setReportText(buildTemplateSummary(bio));
           setAiEnriched(false);
@@ -178,6 +178,10 @@ function ReportPage() {
 
   const downloadPdf = useCallback(async () => {
     if (!reportText) return;
+    if (!navigator.onLine) {
+      setErrorMsg("The PDF needs an internet connection. Your report stays on this page until you leave it.");
+      return;
+    }
     setDownloading(true);
     setErrorMsg(null);
 

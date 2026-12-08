@@ -14,7 +14,7 @@ import { IS_FOSS_BUILD } from "../lib/foss";
 // The community feed is a cloud-only feature (shared posts via the backend).
 // In the offline FOSS build there is no server, so it is shown as unavailable.
 const FEED_OFFLINE_MESSAGE =
-  "The community feed needs an internet connection and isn't available in the offline app.";
+  "The community feed needs an internet connection. Try again when you're back online.";
 
 type Category = "all" | "tip" | "milestone" | "question" | "resource";
 
@@ -69,7 +69,7 @@ export default function FeedPage() {
 
   const loadPosts = useCallback(async () => {
     // FOSS build: no feed backend — show the offline notice, make no request.
-    if (IS_FOSS_BUILD) {
+    if (IS_FOSS_BUILD || !navigator.onLine) {
       setFeedError(FEED_OFFLINE_MESSAGE);
       setLoading(false);
       return;
@@ -99,7 +99,7 @@ export default function FeedPage() {
 
   const handlePost = async () => {
     if (!content.trim() || posting) return;
-    if (IS_FOSS_BUILD) { setFeedError(FEED_OFFLINE_MESSAGE); return; }
+    if (IS_FOSS_BUILD || !navigator.onLine) { setFeedError(FEED_OFFLINE_MESSAGE); return; }
     setPosting(true);
     try {
       await fetch("/api/feed", {
@@ -119,7 +119,7 @@ export default function FeedPage() {
   };
 
   const handleReaction = async (post: FeedPost, type: "heart" | "helpful" | "relate") => {
-    if (IS_FOSS_BUILD) { setFeedError(FEED_OFFLINE_MESSAGE); return; }
+    if (IS_FOSS_BUILD || !navigator.onLine) { setFeedError(FEED_OFFLINE_MESSAGE); return; }
     try {
       await fetch("/api/feed", {
         method: "POST",
@@ -134,7 +134,7 @@ export default function FeedPage() {
   };
 
   const handleDelete = async (post: FeedPost) => {
-    if (IS_FOSS_BUILD) { setFeedError(FEED_OFFLINE_MESSAGE); return; }
+    if (IS_FOSS_BUILD || !navigator.onLine) { setFeedError(FEED_OFFLINE_MESSAGE); return; }
     try {
       await fetch("/api/feed", {
         method: "POST",
@@ -357,7 +357,7 @@ export default function FeedPage() {
           <div style={{ textAlign: "center", padding: 40, color: "var(--text-muted)" }}>
             Loading...
           </div>
-        ) : filtered.length === 0 ? (
+        ) : filtered.length === 0 && feedError ? null : filtered.length === 0 ? (
           <div
             className="card"
             style={{

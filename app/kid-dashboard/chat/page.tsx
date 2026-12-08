@@ -89,8 +89,9 @@ export default function ChatPage() {
       setFallbackMode(!!data.fallback);
       return { text: data.text || "That was fun! Let's talk again soon!", shouldEnd: data.metadata?.shouldEnd === true };
     } catch {
+      // No connection: carry on with the scripted buddy instead of ending the chat
       setFallbackMode(true);
-      return { text: "That was fun! Let's talk again soon!", shouldEnd: true };
+      return guestChatTurn(childName, turn, animal ?? undefined);
     }
   };
 
