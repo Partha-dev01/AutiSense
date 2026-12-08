@@ -1,0 +1,267 @@
+<!doctype html>
+<!--
+  Shown by main.js when the live site can't be reached and nothing is saved on
+  this computer yet. Self-contained: it must work with no network at all.
+  Colours and fonts follow app/globals.css. No emoji: many Linux systems have no
+  emoji font.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src file:; font-src file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://autisense.imaginaerium.in; base-uri 'none'; form-action 'none'"
+    />
+    <title>AutiSense</title>
+    <style>
+      @font-face {
+        font-family: "Fredoka";
+        src: url("Fredoka-Variable.woff2") format("woff2");
+        font-weight: 300 700;
+      }
+      @font-face {
+        font-family: "Nunito";
+        src: url("Nunito-Variable.woff2") format("woff2");
+        font-weight: 200 1000;
+      }
+      :root {
+        color-scheme: light dark;
+        --bg: #fdf9f3;
+        --card: #ffffff;
+        --border: #e3ede6;
+        --text: #2d3a30;
+        --text-soft: #4c6152;
+        --primary: #487a53;
+        --primary-hover: #3a6344;
+        --on-primary: #ffffff;
+        --quiet: #e3ede6;
+        --on-quiet: #3a6344;
+        --orb: linear-gradient(135deg, #cfe3d5, #cfe0f7);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #20263a;
+          --card: #2e3650;
+          --border: #465072;
+          --text: #f3f3fa;
+          --text-soft: #d8ddf0;
+          --primary: #8cc9a0;
+          --primary-hover: #a8dcb7;
+          --on-primary: #14202e;
+          --quiet: #334560;
+          --on-quiet: #a8dcb7;
+          --orb: linear-gradient(135deg, #3a6657, #3a5c8a);
+        }
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        background: var(--bg);
+        color: var(--text);
+        font: 500 1.05rem/1.6 "Nunito", system-ui, sans-serif;
+        text-align: center;
+      }
+      main {
+        width: 100%;
+        max-width: 720px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px 40px;
+        align-items: center;
+        justify-content: center;
+      }
+      .message,
+      .breathe {
+        flex: 1 1 280px;
+      }
+      .breathe {
+        background: var(--card);
+        border: 2px solid var(--border);
+        border-radius: 26px;
+        padding: 22px 20px;
+      }
+      .logo {
+        width: 96px;
+        height: 96px;
+        padding: 6px;
+        border-radius: 50%;
+        background: #ffffff;
+      }
+      h1,
+      h2,
+      button,
+      .orb-label {
+        font-family: "Fredoka", system-ui, sans-serif;
+        font-weight: 600;
+      }
+      h1 {
+        font-size: 1.8rem;
+        line-height: 1.25;
+        text-wrap: balance;
+        margin: 14px 0 8px;
+      }
+      h2 {
+        font-size: 1.15rem;
+      }
+      p {
+        color: var(--text-soft);
+      }
+      button {
+        min-height: 52px;
+        padding: 10px 28px;
+        border: 0;
+        border-radius: 36px;
+        font-size: 1.05rem;
+        cursor: pointer;
+        background: var(--quiet);
+        color: var(--on-quiet);
+      }
+      button:focus-visible {
+        outline: 3px solid var(--text);
+        outline-offset: 3px;
+      }
+      #retry {
+        margin-top: 18px;
+        background: var(--primary);
+        color: var(--on-primary);
+      }
+      #retry:hover {
+        background: var(--primary-hover);
+      }
+      #status {
+        min-height: 3.2em;
+        margin-top: 12px;
+      }
+      .orb-box {
+        position: relative;
+        height: 190px;
+        margin: 8px 0;
+        display: grid;
+        place-items: center;
+      }
+      .orb {
+        position: absolute;
+        width: 128px;
+        height: 128px;
+        border-radius: 50%;
+        background: var(--orb);
+        transition: transform 4s ease-in-out;
+      }
+      .orb.big {
+        transform: scale(1.4);
+      }
+      .orb-label {
+        position: relative;
+        font-size: 1.15rem;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .orb,
+        .orb.big {
+          transform: none;
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="message">
+        <img class="logo" src="../build/icon.png" alt="" />
+        <h1>AutiSense needs the internet</h1>
+        <p>Check the connection on this computer. AutiSense opens by itself when it's back.</p>
+        <button id="retry" type="button">Try again</button>
+        <p id="status" role="status"></p>
+      </div>
+      <section class="breathe" aria-labelledby="breathe-title">
+        <h2 id="breathe-title">Breathe while you wait</h2>
+        <div class="orb-box">
+          <div class="orb" id="orb"></div>
+          <span class="orb-label" id="phase" aria-live="polite">Ready?</span>
+        </div>
+        <button id="breathe" type="button">Start</button>
+      </section>
+    </main>
+    <script>
+      const SITE = "https://autisense.imaginaerium.in";
+      const byId = (id) => document.getElementById(id);
+      const retry = byId("retry");
+      const status = byId("status");
+
+      /* The page that was asked for (?to=), limited to this site. */
+      function wantedPage() {
+        try {
+          const url = new URL(new URLSearchParams(location.search).get("to") || "/", SITE);
+          if (url.origin === SITE) return url.href;
+        } catch {}
+        return SITE + "/";
+      }
+
+      /* Breathing: same rhythm as the Breathing game. */
+      const STEPS = [
+        ["Breathe in", 4000, true],
+        ["Hold", 2000, true],
+        ["Breathe out", 4000, false],
+        ["Rest", 2000, false],
+      ];
+      let breathing = null;
+      function step(i) {
+        const [label, ms, big] = STEPS[i];
+        byId("phase").textContent = label;
+        byId("orb").classList.toggle("big", big);
+        breathing = setTimeout(step, ms, (i + 1) % STEPS.length);
+      }
+      byId("breathe").addEventListener("click", () => {
+        if (breathing) {
+          clearTimeout(breathing);
+          breathing = null;
+          byId("orb").classList.remove("big");
+          byId("phase").textContent = "Ready?";
+        } else {
+          step(0);
+        }
+        byId("breathe").textContent = breathing ? "Stop" : "Start";
+      });
+
+      /* Asks the site itself: "online" only says there is some network. */
+      let checking = false;
+      async function check(asked) {
+        if (asked) status.textContent = "Looking for a connection…";
+        if (checking) return;
+        checking = true;
+        let reachable = false;
+        try {
+          await fetch(SITE + "/api/health", {
+            mode: "no-cors",
+            cache: "no-store",
+            credentials: "omit",
+            signal: AbortSignal.timeout(10000),
+          });
+          reachable = true;
+        } catch {}
+        checking = false;
+
+        if (!reachable) {
+          retry.textContent = "Try again";
+          if (status.textContent) status.textContent = "Still offline. Check the Wi-Fi or the cable, then try again.";
+        } else if (breathing && !asked) {
+          /* Never pull a child out of the exercise. */
+          status.textContent = "You're connected again. Open AutiSense when you're ready.";
+          retry.textContent = "Open AutiSense";
+        } else {
+          status.textContent = "Connected. Opening AutiSense…";
+          location.replace(wantedPage());
+        }
+      }
+      retry.addEventListener("click", () => check(true));
+      addEventListener("online", () => setTimeout(check, 1000));
+      setInterval(check, 15000);
+    </script>
+  </body>
+</html>

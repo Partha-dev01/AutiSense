@@ -11,6 +11,7 @@
  *   - work around Google's `disallowed_useragent` block: OAuth opens in the
  *     SYSTEM browser, returns via the `autisense://` deep link, and a one-time
  *     PKCE-protected code is exchanged for a session inside Electron's own jar
+ *   - a bundled page (offline/offline.html) when the site can't be reached
  *   - self-update from GitHub Releases (electron-updater)
  */
 const { app, BrowserWindow, shell } = require("electron");
@@ -64,6 +65,15 @@ function handleDeepLink(link) {
   } catch (_) {
     /* malformed deep link — ignore */
   }
+}
+
+/** Show the bundled offline page; it reopens the wanted page once the site answers.
+ *  API addresses (e.g. a one-time sign-in code) are never kept: those go home. */
+function showOffline(failedUrl) {
+  if (!mainWindow) return;
+  const { pathname, search } = new URL(failedUrl);
+  const to = pathname.startsWith("/api/") ? "/" : pathname + search;
+  mainWindow.loadFile(path.join(__dirname, "offline", "offline.html"), { query: { to } }).catch(() => {});
 }
 
 function createWindow() {
@@ -120,8 +130,21 @@ function createWindow() {
   mainWindow.webContents.on("will-navigate", interceptNav);
   mainWindow.webContents.on("will-redirect", interceptNav);
 
-  mainWindow.on("closed", () => { mainWindow = null; });
-  mainWindow.loadURL(APP_ORIGIN);
+  // No connection → the bundled page instead of a blank window. The live site is
+  // always tried first: its service worker opens saved pages without a network.
+  mainWindow.webContents.on("did-fail-load", (_event, code, _text, url, isMainFrame) => {
+    const ABORTED = -3; // replaced by another navigation, not a failure
+    if (isMainFrame && code !== ABORTED && url.startsWith(APP_ORIGIN)) showOffline(url);
+  });
+  // Connected to a network that never answers: don't stay blank until Chromium gives up.
+  const stalled = setTimeout(showOffline, 15000, APP_ORIGIN);
+  mainWindow.webContents.once("did-navigate", () => clearTimeout(stalled));
+
+  mainWindow.on("closed", () => {
+    clearTimeout(stalled);
+    mainWindow = null;
+  });
+  mainWindow.loadURL(APP_ORIGIN).catch(() => {}); // handled by did-fail-load
 }
 
 // ─── Single instance (required for deep-link delivery on Windows/Linux) ───

@@ -11,6 +11,8 @@ files:
   - main.js
   - preload.js
   - package.json
+  - offline/**
+  - build/icon.png # logo on the offline page
 
 # Custom URL scheme used by the desktop OAuth hand-off (autisense://auth?...).
 protocols:
