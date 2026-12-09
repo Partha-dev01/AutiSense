@@ -110,7 +110,7 @@ jobs:
 
       - name: Keep the test build files (3 days)
         if: always() && !startsWith(github.ref, 'refs/tags/')
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # same pin as ci.yml
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # same pin as ci.yml
         with:
           name: test-build-${{ runner.os }}
           retention-days: 3
