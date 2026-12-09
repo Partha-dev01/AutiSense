@@ -125,14 +125,14 @@ PWA runs full-screen with an offline app shell.
 
 Native apps are published on the
 [**Releases**](https://github.com/Partha-dev01/AutiSense/releases) page. The
-latest is **[v1.2.3](https://github.com/Partha-dev01/AutiSense/releases/tag/v1.2.3)**.
+latest is **[v1.3.0](https://github.com/Partha-dev01/AutiSense/releases/tag/v1.3.0)**.
 
 | Platform | File | Notes |
 |---|---|---|
-| 🪟 Windows | `AutiSense-Setup-1.2.3.exe` | NSIS installer |
-| 🐧 Linux | `AutiSense-1.2.3.AppImage` | Portable, no install |
-| 🐧 Linux | `autisense-desktop_1.2.3_amd64.deb` | Debian/Ubuntu package |
-| 🍎 macOS | `AutiSense-1.2.3-arm64.dmg` | **Apple Silicon (arm64) only** |
+| 🪟 Windows | `AutiSense-Setup-1.3.0.exe` | NSIS installer |
+| 🐧 Linux | `AutiSense-1.3.0.AppImage` | Portable, no install |
+| 🐧 Linux | `autisense-desktop_1.3.0_amd64.deb` | Debian/Ubuntu package |
+| 🍎 macOS | `AutiSense-1.3.0-arm64.dmg` | **Apple Silicon (arm64) only**, macOS 13 or newer |
 | 🤖 Android | `app-release-signed.apk` | Sideload (`.aab` also available for Play) |
 
 > [!NOTE]
@@ -142,7 +142,7 @@ latest is **[v1.2.3](https://github.com/Partha-dev01/AutiSense/releases/tag/v1.2
 > [`docs/INSTALL.md`](docs/INSTALL.md).
 
 ### 🪟 Windows
-1. Run `AutiSense-Setup-1.2.3.exe`.
+1. Run `AutiSense-Setup-1.3.0.exe`.
 2. If **Windows SmartScreen** appears, click **More info → Run anyway**.
 3. Follow the installer.
 
@@ -170,12 +170,12 @@ download — not actual damage.
 ### 🐧 Linux
 **AppImage** (portable):
 ```bash
-chmod +x AutiSense-1.2.3.AppImage
-./AutiSense-1.2.3.AppImage
+chmod +x AutiSense-1.3.0.AppImage
+./AutiSense-1.3.0.AppImage
 ```
 **Debian/Ubuntu (.deb):**
 ```bash
-sudo dpkg -i autisense-desktop_1.2.3_amd64.deb
+sudo dpkg -i autisense-desktop_1.3.0_amd64.deb
 ```
 
 ### 🤖 Android

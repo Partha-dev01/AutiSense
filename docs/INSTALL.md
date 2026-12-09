@@ -46,14 +46,14 @@ The installed PWA launches full-screen without browser chrome.
 Download from the
 [**Releases**](https://github.com/Partha-dev01/AutiSense/releases) page. The
 latest is
-[**v1.2.3**](https://github.com/Partha-dev01/AutiSense/releases/tag/v1.2.3).
+[**v1.3.0**](https://github.com/Partha-dev01/AutiSense/releases/tag/v1.3.0).
 
 | Platform | File |
 |---|---|
-| Windows | `AutiSense-Setup-1.2.3.exe` |
-| Linux (portable) | `AutiSense-1.2.3.AppImage` |
-| Linux (Debian/Ubuntu) | `autisense-desktop_1.2.3_amd64.deb` |
-| macOS (Apple Silicon) | `AutiSense-1.2.3-arm64.dmg` |
+| Windows | `AutiSense-Setup-1.3.0.exe` |
+| Linux (portable) | `AutiSense-1.3.0.AppImage` |
+| Linux (Debian/Ubuntu) | `autisense-desktop_1.3.0_amd64.deb` |
+| macOS (Apple Silicon) | `AutiSense-1.3.0-arm64.dmg` |
 | Android | `app-release-signed.apk` (and `.aab` for Play) |
 
 > **Heads-up:** all installers are currently **unsigned** (no paid code-signing
@@ -64,7 +64,7 @@ latest is
 
 ### Windows
 
-1. Run `AutiSense-Setup-1.2.3.exe` (NSIS installer — you can choose the install
+1. Run `AutiSense-Setup-1.3.0.exe` (NSIS installer — you can choose the install
    location).
 2. If **Windows SmartScreen** appears ("Windows protected your PC"), click
    **More info**, then **Run anyway**.
@@ -78,7 +78,8 @@ returns to the app automatically.
 
 ### macOS
 
-> macOS builds target **Apple Silicon (arm64) only**.
+> macOS builds target **Apple Silicon (arm64) only**, and need **macOS 13
+> (Ventura) or newer** (since v1.3.0, which moved to Electron 45).
 
 Because the app is unsigned and downloaded from the internet, macOS **Gatekeeper**
 quarantines it. On Apple Silicon this commonly surfaces as
@@ -108,16 +109,15 @@ not yet in place.
 
 **AppImage (portable, no install):**
 ```bash
-chmod +x AutiSense-1.2.3.AppImage
-./AutiSense-1.2.3.AppImage
+chmod +x AutiSense-1.3.0.AppImage
+./AutiSense-1.3.0.AppImage
 ```
-If your distro needs FUSE for AppImages and it's missing, install it
-(`sudo apt install libfuse2` on Debian/Ubuntu) or run with
-`--appimage-extract-and-run`.
+Since v1.3.0 the AppImage no longer needs `libfuse2`. If your system can't run
+AppImages at all (no FUSE), start it with `--appimage-extract-and-run`.
 
 **Debian / Ubuntu (.deb):**
 ```bash
-sudo dpkg -i autisense-desktop_1.2.3_amd64.deb
+sudo dpkg -i autisense-desktop_1.3.0_amd64.deb
 # if dependencies are missing:
 sudo apt-get install -f
 ```
