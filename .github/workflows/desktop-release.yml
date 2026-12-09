@@ -52,26 +52,74 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
         with:
-          node-version: 20
+          # Electron 45's npm package needs Node 22.12 or newer.
+          node-version: 24
 
       - name: Install dependencies
         working-directory: ./electron
         run: npm ci
 
-      - name: Build and publish installers
+      # Only a version tag publishes. A manual run (Actions -> Run workflow) is a test
+      # build: nothing is uploaded to a release, the files are kept on the run instead.
+      - name: Build installers (and publish them for a tag)
         working-directory: ./electron
-        run: npx electron-builder --publish always
+        run: npx electron-builder --publish ${{ startsWith(github.ref, 'refs/tags/') && 'always' || 'never' }}
         env:
           # electron-builder reads GH_TOKEN to create/upload the GitHub Release.
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Code-signing / notarization secrets (CSC_LINK, CSC_KEY_PASSWORD, APPLE_*)
           # are intentionally NOT passed. When the secrets are unset, GitHub injects an
-          # EMPTY STRING, and electron-builder 25.x treats an empty CSC_LINK as a real
-          # cert path -> resolves to the project dir -> crashes the macOS build with
-          # "<dir> not a file" (upstream fix PR #8185 is not in v25.1.8). Omitting them
-          # leaves CSC_LINK truly unset -> signing skipped -> unsigned .dmg builds fine.
+          # EMPTY STRING, and electron-builder 25.x treated an empty CSC_LINK as a real
+          # cert path -> resolved to the project dir -> crashed the macOS build with
+          # "<dir> not a file". Omitting them leaves CSC_LINK truly unset -> signing
+          # skipped -> the ad-hoc signed .dmg builds fine.
           # To enable signing later: add the secrets AND re-add the env vars here.
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+      # Test builds only. The Mac app must be signed like v1.2.3 (ad-hoc, no hardened
+      # runtime, which would break the camera: #9529), and it must start and stay up.
+      - name: Check the Mac test build against v1.2.3
+        if: runner.os == 'macOS' && !startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        working-directory: ./electron
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          app=$(find dist -maxdepth 2 -name "AutiSense.app" -type d | head -1)
+          echo "built: $app"
+          codesign -dv "$app" > check-new-sign.txt 2>&1; cat check-new-sign.txt
+          codesign -d --entitlements - "$app" > check-new-entitlements.txt 2>&1 || true
+          gh release download v1.2.3 --repo "$GITHUB_REPOSITORY" --pattern "*.dmg" --dir old
+          mnt=$(hdiutil attach -nobrowse -readonly old/*.dmg | tail -1 | awk -F'\t' '{print $NF}')
+          codesign -dv "$mnt/AutiSense.app" > check-old-sign.txt 2>&1; cat check-old-sign.txt
+          hdiutil detach "$mnt" -quiet || true
+          new=$(grep -o 'flags=[^ ]*' check-new-sign.txt); old=$(grep -o 'flags=[^ ]*' check-old-sign.txt)
+          echo "v1.2.3 $old | this build $new"
+          [ "$new" = "$old" ] || { echo "::error::signature flags differ from v1.2.3"; exit 1; }
+          "$app/Contents/MacOS/AutiSense" > check-run.log 2>&1 &
+          pid=$!
+          sleep 30
+          screencapture -x check-screen.png || true
+          kill -0 "$pid" || { echo "::error::the app quit"; cat check-run.log; exit 1; }
+          echo "the app is still running after 30 s"
+          kill "$pid"
+
+      - name: Keep the test build files (3 days)
+        if: always() && !startsWith(github.ref, 'refs/tags/')
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # same pin as ci.yml
+        with:
+          name: test-build-${{ runner.os }}
+          retention-days: 3
+          if-no-files-found: warn
+          path: |
+            electron/dist/*.exe
+            electron/dist/*.dmg
+            electron/dist/*.AppImage
+            electron/dist/*.deb
+            electron/dist/latest*.yml
+            electron/dist/win-unpacked/
+            electron/check-*
 
       # electron-builder's GitHub publisher SKIPS uploading to an already-PUBLISHED
       # release: the first run created + published v1.1.0, so every later re-run
