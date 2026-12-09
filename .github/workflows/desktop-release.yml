@@ -76,9 +76,11 @@ jobs:
           # To enable signing later: add the secrets AND re-add the env vars here.
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
 
-      # Test builds only. The Mac app must be signed like v1.2.3 (ad-hoc, no hardened
-      # runtime, which would break the camera: #9529), and it must start and stay up.
-      - name: Check the Mac test build against v1.2.3
+      # Test builds only. The Mac app must be ad-hoc signed WITHOUT the hardened runtime
+      # (with it, the camera breaks: #9529), and it must start and stay up. v1.2.3's
+      # signature is printed for comparison: electron-builder 25 left that bundle
+      # unsigned apart from the Electron binary's own linker signature.
+      - name: Check the Mac test build
         if: runner.os == 'macOS' && !startsWith(github.ref, 'refs/tags/')
         shell: bash
         working-directory: ./electron
@@ -96,7 +98,8 @@ jobs:
           hdiutil detach "$mnt" -quiet || true
           new=$(grep -o 'flags=[^ ]*' check-new-sign.txt); old=$(grep -o 'flags=[^ ]*' check-old-sign.txt)
           echo "v1.2.3 $old | this build $new"
-          [ "$new" = "$old" ] || { echo "::error::signature flags differ from v1.2.3"; exit 1; }
+          case "$new" in *runtime*) echo "::error::hardened runtime is on (breaks the camera, #9529)"; exit 1;; esac
+          case "$new" in *adhoc*) ;; *) echo "::error::not ad-hoc signed"; exit 1;; esac
           "$app/Contents/MacOS/AutiSense" > check-run.log 2>&1 &
           pid=$!
           sleep 30
